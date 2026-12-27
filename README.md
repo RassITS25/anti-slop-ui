@@ -1,6 +1,6 @@
 # anti-slop-ui
 
-A reusable agent skill that enforces anti-AI-slop design standards during UI, landing page, component, and copy generation—and audits existing UIs against documented industry sources without stripping functional signals.
+A reusable agent skill that enforces anti-AI-slop design during UI, landing page, component, and copy generation. Also audits existing UIs against documented industry sources without stripping functional signals.
 
 ## Structure
 
