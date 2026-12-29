@@ -22,6 +22,8 @@ Copy or symlink `anti-slop-ui/` into your agent's skills directory:
 - **Cross-runtime (`Codex`, `Gemini CLI`, `Copilot CLI`):** `~/.agents/skills/anti-slop-ui`
 - **Claude Code:** `~/.claude/skills/anti-slop-ui`
 
+ooooooooor just say "install this skill *link*"
+
 ## Reference Sources
 
 1. Paralect — [Signs of AI slop in design](https://www.paralect.com/blog/signs-of-ai-slop-in-design)
