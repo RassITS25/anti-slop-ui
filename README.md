@@ -1,17 +1,24 @@
 # anti-slop-ui
 
-A reusable agent skill that enforces anti-AI-slop design during UI, landing page, component, and copy generation. Also audits existing UIs against documented industry sources without stripping functional signals.
+A reusable agent skill that enforces anti-AI-slop design during UI, landing page, app view, component, and copy generation. Also audits existing or vibe-coded UIs against documented industry sources without stripping functional signals.
+
+## What It Catches (and What It Preserves)
+
+- **Tokens, Surfaces & Glows:** Defeats distributional convergence (`Inter` + `#0f172b`/`bg-slate-950` + `indigo-500`/`purple-500` gradients), harsh pure-black `#000000` (`bg-black`) surfaces, `blur-3xl` orbs, dot/grid overlays, permanent neon glow halos on buttons/cards, ubiquitous glassmorphism, and decorative colored card stripes.
+- **Layout, Scale & Action Hierarchy:** Eliminates boxes-inside-boxes, uniform 3/6-card and Bento grids, repeated tinted-square Lucide icon wrappers, identical radii/shadows across roles, arbitrary off-grid pixel spacing (`p-[19px]`, `gap-[13px]`), step-less type sizes, low-contrast body/subtitle gray (`text-white/35`), overstuffed single-screen cramming, and competing primary filled CTAs.
+- **UX States, Honest Previews & Copy:** Requires `loading`, `empty`, and conditional actionable `error` states instead of happy-path-only `.map()` screens or vague `"Something went wrong."` banners; bans static bullet "demos made of text," em-dash clause-glue chains, vague `"Submit"`/`"Learn more"` labels, swap-test filler, uncanny AI portraits, training-data personas (*Sarah Johnson*), and fabricated KPIs/quotes.
+- **Functional Signal Preservation:** Explicitly protects conditional `border-l-4` error/warning alerts (`role="alert"`), domain-state badges (`PAID`/`OVERDUE`/`FAILING`), `font-mono` IDs/URLs/secrets, `tabular-nums` financial figures, interactive hit-target borders, and `prefers-reduced-motion`-safe feedback.
 
 ## Structure
 
 ```text
 anti-slop-ui/
-├── SKILL.md                      # Trigger conditions, guardrails, exceptions, self-audit workflow
+├── SKILL.md                      # Token check, guardrails, functional exceptions, rationalizations & self-audit
 ├── references/
-│   ├── ai-slop-sources.md        # Distilled notes from Paralect, Supercharge, UX Collective, Noqode
-│   └── anti-patterns.md          # Normalized Pattern / Source / Signal / Replacement / Exception table
+│   ├── ai-slop-sources.md        # Distilled notes across 15 articles & 9 industry research/diagnostic groups
+│   └── anti-patterns.md          # Normalized 29-row Pattern / Source / Signal / Replacement / Exception table
 └── examples/
-    └── before-after.md           # Component refactor removing slop while preserving functional signals
+    └── before-after.md           # Component refactor removing visual + UX-state slop while preserving signals
 ```
 
 ## Installation
@@ -26,7 +33,18 @@ ooooooooor just say "install this skill *link*"
 
 ## Reference Sources
 
-1. Paralect — [Signs of AI slop in design](https://www.paralect.com/blog/signs-of-ai-slop-in-design)
-2. Supercharge — [60+ Signs of AI Slop in UI Design (and How to Fix Them)](https://supercharge.design/blog/60-signs-of-ai-slop-in-design)
-3. UX Collective — [How to de-slopify your designs](https://uxdesign.cc/how-to-de-slopify-your-designs-4c40c57c1dc9)
-4. Noqode — [AI slop design: 10 signs your website was made by AI](https://www.noqode.fr/en/blog/design-ia-generique)
+1. Paralect: [Signs of AI slop in design: 21 patterns that make your site look AI-generated](https://www.paralect.com/blog/signs-of-ai-slop-in-design)
+2. Supercharge Design: [60+ Signs of AI Slop in UI Design (and How to Fix Them)](https://supercharge.design/blog/60-signs-of-ai-slop-in-design)
+3. UX Collective: [How to de-slopify your designs](https://uxdesign.cc/how-to-de-slopify-your-designs-4c40c57c1dc9)
+4. Noqode: [AI slop design: 10 signs your website was made by AI](https://www.noqode.fr/en/blog/design-ia-generique)
+5. Anthropic: [Improving frontend design through Skills](https://claude.com/resources/articles/improving-frontend-design-through-skills)
+6. BrainGrid: [Design Systems for AI Coding: Stop Getting Purple Gradients](https://www.braingrid.ai/blog/design-systems-for-ai-coding-stop-getting-purple-gradients)
+7. Mania Design / HEY World (Kosta Canatselis): [Spot the Slop: A UI Designer's Guide to Fixing AI Defaults](https://www.mania.design/blog/spot-the-slop-a-ui-designers-guide-to-fixing-ai-defaults/)
+8. Sam Vllaco: [AI Slop UI Examples: 12 Patterns and Fixes](https://samvllaco.com/writing/ai-slop-ui-examples), [Vibe Coded App Looks Bad? 12 Tells](https://samvllaco.com/writing/vibe-coded-app-design-fixes), and [AI Slop Statistics 2026: 100 Launches, Measured](https://samvllaco.com/writing/ai-slop-statistics)
+9. Mateusz Sikora: [Top 10 Signs a Website Was Built by AI](https://sikora.software/blog/top-10-signs-a-website-was-built-by-ai/)
+10. TeneX Studio: [AI slop: 8 signs a website was generated by AI](https://tenex.studio/blog/ai-slop-8-signs-a-website-was-generated-by-ai)
+11. Pixel Anas: [10 Signs of AI-Generated Website Design and How to Fix Them](https://www.pixelanas.com/blog/10-signs-of-ai-generated-website-design-and-how-to-fix-them)
+12. Illos.dev: [Why vibe-coded websites look the same, and the fix](https://illos.dev/guides/vibe-coded-websites)
+13. The Crit (Nikki Kipple): [Does Your AI-Built App Look Vibe-Coded? A Design Diagnostic](https://thecrit.co/does-your-ai-built-app-look-vibe-coded/) & [Why Your Vibe-Coded App Looks Like Every Other AI App](https://thecrit.co/why-your-vibe-coded-app-looks-like-every-other-ai-app/)
+14. Design with Neha: [How to Avoid AI Slop in Your AI-Generated Designs](https://www.designwithneha.in/writing/how-to-avoid-ai-slop-in-your-ai-generated-designs)
+15. SaaStr: [Gemini 3 Solves One of the Biggest Headaches With Vibe Coding](https://www.saastr.com/gemini-3-solves-one-of-the-biggest-headaches-with-vibe-coding-now-your-site-doesnt-have-to-look-like-it-was-vibe-coded/)

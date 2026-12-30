@@ -1,75 +1,104 @@
-# Before & After: De-Slopifying Without Stripping Functional Signals
+# Before & After: De-Slopifying Visual, Structural, and UX-State Slop While Preserving Functional Signals
 
-This example refactors a slop-laden invoice & reconciliation summary component (`InvoiceSummaryCard`). It removes AI visual/copy clichés while **explicitly preserving functional product signals**:
-- The red left-border warning stripe on an active overdue alert (`invoice.isOverdue`).
-- The state-driven status badge bound to real domain status (`PAID` / `OVERDUE` / `PENDING`).
-- `font-mono tabular-nums` on the invoice reference ID and currency amount so columns and digits scan accurately.
+This example refactors a slop-laden billing & invoice summary component (`InvoiceSummaryCard`). It eliminates visual, layout, copy, and UX-state tells documented across the reference catalog while **preserving every functional product signal**:
+- The conditional red left-border warning stripe (`border-l-4`) on an active overdue/error alert (`role="alert"`).
+- State-driven status badges bound to real domain status (`PAID` / `OVERDUE` / `PENDING`).
+- `font-mono` on machine/billing IDs and `font-mono tabular-nums` on currency amounts.
 
 ---
 
-## Before (AI Slop)
+## Before (AI Slop + Vibe-Coded UX Tells)
 
 ```tsx
-// ANTI-PATTERN EXAMPLE: Indigo glow, fake live telemetry, boxes-inside-boxes,
-// decorative left stripes, low-contrast thin heading, sparkle/noun-pile copy,
-// and an invented benchmark claim.
+// ANTI-PATTERN EXAMPLE:
+// - Harsh #000 (bg-black) + indigo/purple glow orb + outer neon button halos
+// - Off-grid arbitrary pixel spacing (p-[19px], gap-[13px]) & low-contrast subtitle (text-white/35)
+// - Fake live dot + eyebrow caps + static NEW pill + ✨ thin heading + em-dash tagline
+// - Competing primary filled buttons with vague "Submit" / "Learn more" copy
+// - "Demo made of text" pretending to be an interactive preview
+// - Boxes-inside-boxes with decorative colored stripes, tinted icon boxes, & monospace prose labels
+// - Happy-path-only rendering + unconditional vague "Something went wrong." alert + invented proof
 export function InvoiceSummaryCard({
-  invoice,
+  invoices,
 }: {
-  invoice: {
+  invoices: Array<{
     id: string;
     amount: number;
     status: 'PAID' | 'OVERDUE' | 'PENDING';
-    isOverdue: boolean;
     daysOverdue?: number;
-  };
+  }>;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-indigo-500/30 bg-slate-950 p-6 shadow-[0_0_40px_rgba(99,102,241,0.25)]">
-      {/* Slop: decorative glow orb */}
+    <div className="relative overflow-hidden rounded-2xl border border-indigo-500/30 bg-black p-[19px] text-white shadow-[0_0_40px_rgba(99,102,241,0.25)]">
       <div className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-purple-600/20 blur-3xl" />
 
-      {/* Slop: fake live dot + uppercase eyebrow + meaningless NEW pill */}
-      <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-indigo-300">
-        <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-        <span>LIVE WORKSPACE TELEMETRY</span>
-        <span className="rounded-full bg-indigo-500/20 px-2 py-0.5 text-[10px]">NEW</span>
-      </div>
-
-      {/* Slop: sparkle emoji + thin low-contrast noun-pile heading */}
-      <h2 className="mt-2 text-2xl font-extralight text-white/70">
-        ✨ Next-Gen Autonomous Financial Reconciliation Hub
-      </h2>
-      <p className="mt-1 text-xs text-slate-400">
-        Trusted by 12,000+ finance teams to save ninety-four percent of close time.
-      </p>
-
-      {/* Slop: boxes-inside-boxes + arbitrary colored left stripes + monospace labels */}
-      <div className="mt-4 grid grid-cols-3 gap-4">
-        <div className="rounded-xl border border-slate-800 border-l-4 border-l-indigo-500 bg-slate-900 p-4">
-          <span className="font-mono text-xs text-slate-400">INVOICE REF</span>
-          <p className="mt-1 font-mono tabular-nums text-lg text-white">{invoice.id}</p>
-        </div>
-        <div className="rounded-xl border border-slate-800 border-l-4 border-l-purple-500 bg-slate-900 p-4">
-          <span className="font-mono text-xs text-slate-400">AMOUNT DUE</span>
-          <p className="mt-1 font-mono tabular-nums text-lg text-white">
-            ${invoice.amount.toFixed(2)}
+      <div className="flex items-center justify-between gap-[13px]">
+        <div>
+          <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-indigo-300">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+            <span>LIVE WORKSPACE TELEMETRY</span>
+            <span className="rounded-full bg-indigo-500/20 px-2 py-0.5 text-[10px]">NEW</span>
+          </div>
+          <h2 className="mt-2 text-[18px] font-extralight text-white/70">
+            ✨ Autonomous Reconciliation — Built for Speed — Ready for Scale
+          </h2>
+          <p className="mt-1 text-[15px] text-white/35">
+            Trusted by 12,000+ finance teams to save ninety-four percent of close time.
           </p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-          <span className="font-mono text-xs text-slate-400">STATUS</span>
-          <span className="mt-1 inline-block rounded bg-amber-500/20 px-2 py-0.5 text-xs font-medium text-amber-300">
-            {invoice.status}
-          </span>
+
+        {/* Slop: competing glowing primary CTAs + vague labels */}
+        <div className="flex gap-[11px]">
+          <button className="rounded-xl bg-indigo-500 px-4 py-2 text-sm font-medium text-white shadow-[0_0_18px_rgba(99,102,241,0.6)]">
+            Submit
+          </button>
+          <button className="rounded-xl bg-indigo-500 px-4 py-2 text-sm font-medium text-white shadow-[0_0_18px_rgba(99,102,241,0.6)]">
+            Learn more
+          </button>
         </div>
       </div>
 
-      {/* Functional alert, though hardcoded to "14 days" */}
-      {invoice.isOverdue && (
-        <div className="mt-4 rounded-lg border border-red-500/40 border-l-4 border-l-red-500 bg-red-950/40 p-3 text-sm text-red-200">
-          Action required: Payment is 14 days overdue.
-        </div>
-      )}
+      {/* Slop: "demo made of text" pretending to be a live preview */}
+      <div className="mt-[13px] rounded-xl border border-slate-800 bg-slate-900 p-[17px]">
+        <h3 className="text-[16px] font-medium">Interactive Live Reconciliation Preview</h3>
+        <p className="mt-1 text-[14px] text-slate-400">
+          • Step 1: Upload ledger → Step 2: AI matches payouts → Step 3: Close books
+        </p>
+      </div>
+
+      {/* Slop: happy-path-only map, boxes-inside-boxes, decorative stripes, repeated tinted icon boxes */}
+      <ul className="mt-[13px] space-y-[11px]">
+        {invoices.map((invoice) => (
+          <li
+            key={invoice.id}
+            className="flex items-center justify-between rounded-xl border border-slate-800 border-l-4 border-l-indigo-500 bg-slate-900 p-4"
+          >
+            <div className="flex items-center gap-3">
+              <span className="rounded-lg bg-indigo-500/10 p-2 text-indigo-400">📄</span>
+              <div>
+                <span className="block font-mono text-xs text-slate-400">INVOICE REF</span>
+                <span className="font-mono text-[15px] text-white">{invoice.id}</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="font-mono tabular-nums text-[15px] text-white">
+                ${invoice.amount.toFixed(2)}
+              </span>
+              <span className="rounded bg-amber-500/20 px-2 py-0.5 text-xs text-amber-300">
+                {invoice.status}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {/* Slop: unconditional vague error banner */}
+      <div
+        role="alert"
+        className="mt-[13px] rounded-lg border border-red-500/40 border-l-4 border-l-red-500 bg-red-950/40 p-3 text-sm text-red-200"
+      >
+        Something went wrong.
+      </div>
     </div>
   );
 }
@@ -77,21 +106,29 @@ export function InvoiceSummaryCard({
 
 ---
 
-## After (De-Slopified, Functional Signals Intact)
+## After (De-Slopified, Resilient States, Functional Signals Intact)
 
 ```tsx
-interface Invoice {
+export interface InvoiceItem {
   id: string;
   amount: number;
   status: 'PAID' | 'OVERDUE' | 'PENDING';
-  isOverdue: boolean;
   daysOverdue?: number;
 }
 
-const STATUS_BADGE_CLASS: Record<Invoice['status'], string> = {
-  PAID: 'bg-emerald-950 text-emerald-300 border-emerald-800',
-  OVERDUE: 'bg-red-950 text-red-200 border-red-800',
-  PENDING: 'bg-amber-950 text-amber-200 border-amber-800',
+export interface InvoiceSummaryCardProps {
+  invoices: InvoiceItem[];
+  isLoading?: boolean;
+  fetchError?: string | null;
+  docsHref?: string;
+  onCreateInvoice?: () => void;
+  onRetry?: () => void;
+}
+
+const STATUS_BADGE_CLASS: Record<InvoiceItem['status'], string> = {
+  PAID: 'border-emerald-800 bg-emerald-950 text-emerald-300',
+  OVERDUE: 'border-red-800 bg-red-950 text-red-200',
+  PENDING: 'border-amber-800 bg-amber-950 text-amber-200',
 };
 
 const currencyFormatter = new Intl.NumberFormat('en-US', {
@@ -99,51 +136,122 @@ const currencyFormatter = new Intl.NumberFormat('en-US', {
   currency: 'USD',
 });
 
-export function InvoiceSummaryCard({ invoice }: { invoice: Invoice }) {
-  const showOverdueAlert =
-    invoice.status !== 'PAID' && (invoice.isOverdue || invoice.status === 'OVERDUE');
+export function InvoiceSummaryCard({
+  invoices,
+  isLoading = false,
+  fetchError = null,
+  docsHref,
+  onCreateInvoice,
+  onRetry,
+}: InvoiceSummaryCardProps) {
+  const overdueInvoices = invoices.filter((inv) => inv.status === 'OVERDUE');
 
   return (
-    <section className="rounded-lg border border-neutral-800 bg-neutral-950 p-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-semibold text-neutral-100">Invoice summary</h2>
-        {/* Preserved: state-driven status badge mapped to real domain state */}
-        <span
-          className={`inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium ${STATUS_BADGE_CLASS[invoice.status]}`}
-        >
-          {invoice.status}
-        </span>
-      </div>
-
-      {/* Flattened: removed inner card boxes, colored decorative stripes, and monospace labels */}
-      <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-neutral-800 pt-5 sm:grid-cols-2">
+    <section className="rounded-lg border border-neutral-800 bg-neutral-950 p-6 text-neutral-100">
+      {/* Clear 1-primary + 1-quiet-secondary hierarchy, strict 4/8px spacing scale, AA contrast */}
+      <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <dt className="text-sm text-neutral-400">Invoice reference</dt>
-          {/* Preserved: font-mono for machine/billing identifier */}
-          <dd className="mt-1 font-mono text-base font-medium text-neutral-100">
-            {invoice.id}
-          </dd>
+          <h2 className="text-xl font-semibold tracking-tight text-neutral-100">
+            Invoices
+          </h2>
+          <p className="mt-1 text-sm text-neutral-300">
+            Review open balances and overdue payment alerts.
+          </p>
         </div>
 
-        <div>
-          <dt className="text-sm text-neutral-400">Amount due</dt>
-          {/* Preserved: font-mono + tabular-nums for financial figure alignment */}
-          <dd className="mt-1 font-mono text-base font-medium tabular-nums text-neutral-100">
-            {currencyFormatter.format(invoice.amount)}
-          </dd>
+        <div className="flex items-center gap-3">
+          {docsHref && (
+            <a
+              href={docsHref}
+              className="rounded-md px-3 py-2 text-sm font-medium text-neutral-300 underline underline-offset-4 hover:text-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+            >
+              Billing reconciliation guide
+            </a>
+          )}
+          {onCreateInvoice && (
+            <button
+              type="button"
+              onClick={onCreateInvoice}
+              className="rounded-md bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-950 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+            >
+              Create invoice
+            </button>
+          )}
         </div>
-      </dl>
+      </header>
 
-      {/* Preserved: semantic red left-border stripe on active error/overdue alert */}
-      {showOverdueAlert && (
+      {/* Conditional, actionable fetch error (preserves semantic border-l-4 alert stripe) */}
+      {fetchError && (
         <div
           role="alert"
-          className="mt-5 rounded-r-md border border-red-900/60 border-l-4 border-l-red-500 bg-red-950/40 px-3.5 py-2.5 text-sm text-red-200"
+          className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-r-md border border-red-900/60 border-l-4 border-l-red-500 bg-red-950/40 px-4 py-3 text-sm text-red-200"
         >
-          {typeof invoice.daysOverdue === 'number'
-            ? `Action required: Payment is ${invoice.daysOverdue} days overdue.`
-            : 'Action required: Payment is overdue.'}
+          <span>Could not load invoices: {fetchError}</span>
+          {onRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="rounded border border-red-400/40 px-3 py-1 text-xs font-medium text-red-100 hover:bg-red-900/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+            >
+              Retry
+            </button>
+          )}
         </div>
+      )}
+
+      {/* Preserved: semantic red left-border stripe when real overdue items exist */}
+      {!isLoading && !fetchError && overdueInvoices.length > 0 && (
+        <div
+          role="alert"
+          className="mt-6 rounded-r-md border border-red-900/60 border-l-4 border-l-red-500 bg-red-950/40 px-4 py-3 text-sm text-red-200"
+        >
+          Action required: {overdueInvoices.length}{' '}
+          {overdueInvoices.length === 1 ? 'invoice is' : 'invoices are'} overdue.
+        </div>
+      )}
+
+      {/* Unhappy paths: loading & empty states */}
+      {isLoading ? (
+        <p role="status" className="mt-6 border-t border-neutral-800 pt-6 text-sm text-neutral-300">
+          Loading invoices…
+        </p>
+      ) : !fetchError && invoices.length === 0 ? (
+        <div className="mt-6 border-t border-neutral-800 pt-6">
+          <p className="text-sm text-neutral-300">No invoices recorded for this billing period.</p>
+        </div>
+      ) : null}
+
+      {/* Flattened list: no nested card borders, decorative stripes, or redundant icon boxes */}
+      {!isLoading && invoices.length > 0 && (
+        <ul role="list" className="mt-6 divide-y divide-neutral-800 border-t border-neutral-800">
+          {invoices.map((invoice) => (
+            <li key={invoice.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
+              <div>
+                <span className="font-mono text-sm font-medium text-neutral-100">
+                  {invoice.id}
+                </span>
+                {invoice.status === 'OVERDUE' && typeof invoice.daysOverdue === 'number' && (
+                  <span className="ml-3 text-xs text-red-300">
+                    {invoice.daysOverdue} days overdue
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center gap-3">
+                {/* Preserved: font-mono + tabular-nums for aligned currency */}
+                <span className="font-mono text-sm font-medium tabular-nums text-neutral-100">
+                  {currencyFormatter.format(invoice.amount)}
+                </span>
+                {/* Preserved: state-driven domain badge */}
+                <span
+                  className={`inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium ${STATUS_BADGE_CLASS[invoice.status]}`}
+                >
+                  {invoice.status}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );
@@ -154,15 +262,15 @@ export function InvoiceSummaryCard({ invoice }: { invoice: Invoice }) {
 
 ## Anti-Slop Audit Summary (Model Output)
 1. **Removed / Avoided:**
-   - Removed the indigo/purple glow orb (`blur-3xl`), indigo border shadow, and decorative `border-l-indigo-500` / `border-l-purple-500` card stripes.
-   - Removed the fake `animate-pulse` dot, `LIVE WORKSPACE TELEMETRY` eyebrow caps, and static `NEW` pill.
-   - Flattened the 3 nested bordered boxes into a single `<dl>` strip separated by spacing and a hairline divider.
-   - Replaced the `✨` thin low-contrast noun-pile heading (`font-extralight text-white/70`) with a plain high-contrast heading (`font-semibold text-neutral-100`).
-   - Removed the fabricated *"12,000+ finance teams / ninety-four percent"* proof claim and the hardcoded `"14 days"` figure when `daysOverdue` is absent.
-   - Switched labels (`Invoice reference`, `Amount due`) from `font-mono` uppercase to readable UI sans-serif.
+   - Replaced harsh `bg-black` (`#000`), indigo/purple glow orbs (`blur-3xl`), and permanent neon button halos (`shadow-[0_0_18px_...]`) with a stepped `bg-neutral-950` surface and `focus-visible:ring-2` keyboard focus rings.
+   - Snapped arbitrary pixel spacing (`p-[19px]`, `gap-[13px]`, `mt-[13px]`) and flat `14px`–`18px` font sizes onto a strict Tailwind 4/8px spacing scale (`p-6`, `gap-4`, `py-4`) and clear typographic steps (`text-xl` → `text-sm` → `text-xs`).
+   - Upgraded low-contrast `text-white/35` subtitle and `font-extralight text-white/70` heading to WCAG AA-compliant `text-neutral-100` / `text-neutral-300`.
+   - Replaced competing dual filled `"Submit"` / `"Learn more"` CTAs with a single solid primary button (`"Create invoice"`) and a quiet secondary link (`"Billing reconciliation guide"`).
+   - Removed the static bullet *"Interactive Live Reconciliation Preview"* ("demo made of text"), fake `animate-pulse` telemetry dot, `NEW` pill, em-dash tagline, fabricated *"12,000+ finance teams / ninety-four percent"* proof claim, nested row cards with decorative `border-l-indigo-500` stripes, `font-mono` prose labels, and repeated emoji-in-tinted-square wrappers.
+   - Added missing `isLoading`, `empty`, and conditional `fetchError` (with `Retry`) states in place of the unconditional `"Something went wrong."` banner.
 2. **Preserved Functional Signals:**
-   - Kept `border-l-4 border-l-red-500` on the conditional `showOverdueAlert` banner (`role="alert"`) because it signals an actionable overdue error state.
-   - Kept state-driven `{invoice.status}` badge styling mapped cleanly to `'PAID' | 'OVERDUE' | 'PENDING'`.
-   - Kept `font-mono` on `invoice.id` and `font-mono tabular-nums` on formatted currency so IDs and figures scan cleanly.
+   - Kept `border-l-4 border-l-red-500` on conditional `role="alert"` banners for active `fetchError` and `overdueInvoices`.
+   - Kept state-driven `PAID` / `OVERDUE` / `PENDING` badges mapped directly to `invoice.status`.
+   - Kept `font-mono` on `invoice.id` and `font-mono tabular-nums` on formatted currency amounts.
 3. **Asset & Data Gaps:**
-   - None for this component once `daysOverdue?: number` is wired from the API; no external social proof or imagery is required here.
+   - `docsHref`, `onCreateInvoice`, and `onRetry` are optional props so dead controls are omitted until wired by the parent route.
